@@ -2,3 +2,12 @@
 @media(max-width:850px){.container{width:min(100% - 38px,var(--max))}.primary-nav{gap:20px}.hero-inner{grid-template-columns:1fr .8fr}.hero-visual{transform:scale(.85);margin-inline:-35px}.intro-grid{gap:45px}.section-pad{padding:78px 0}.section-heading{gap:25px}.contact-inner{gap:40px}}
 @media(max-width:680px){.site-header{height:70px}.brand-mark{width:39px;height:39px}.menu-toggle{display:block;cursor:pointer}.primary-nav{display:none;position:absolute;left:0;right:0;top:69px;padding:18px 24px 24px;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 14px 25px #092d4b12;flex-direction:column;align-items:stretch;gap:0}.primary-nav.is-open{display:flex}.primary-nav a{padding:13px 4px;border-bottom:1px solid #edf1f4}.primary-nav .nav-contact{margin-top:10px;text-align:center;border:0}.hero-inner{display:block;padding-top:74px;padding-bottom:35px}.hero{min-height:auto}.hero h1{font-size:clamp(42px,12vw,60px)}.hero-lead{font-size:14px}.hero-visual{height:280px;transform:scale(.78);margin:-2px -35px -15px}.hero-bottom-inner{height:48px;font-size:8px}.intro-grid,.principles-inner,.contact-inner{grid-template-columns:1fr;gap:28px}.section-pad{padding:68px 0}.intro h2,.section-heading h2,.principles h2,.contact-inner h2{font-size:37px}.section-heading{display:block;margin-bottom:30px}.section-heading>p{margin-top:18px}.group-grid,.focus-grid{grid-template-columns:1fr}.group-card{min-height:320px;padding:25px}.focus-item:nth-child(odd){border-right:0}.focus-item:nth-child(even){padding-left:0}.focus-item{padding:22px 0}.contact-panel{padding:27px 24px}.footer-main{padding:25px 0;align-items:flex-start;flex-wrap:wrap}.footer-main>p{order:3;width:100%;margin:0}.footer-bottom{padding:17px 0;align-items:flex-start;flex-direction:column;gap:6px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}}
+
+/* Keyboard accessibility: keep interactive controls clearly visible when focused. */
+:where(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 3px;
+}
+.menu-toggle:focus-visible {
+  border-radius: 4px;
+}
