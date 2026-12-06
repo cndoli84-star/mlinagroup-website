@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title">
+  <title id="title">MLINA GROUP</title>
+  <rect width="128" height="128" rx="22" fill="#073b70"/>
+  <path d="M23 94V34h16l25 31 25-31h16v60H87V59L64 87 41 59v35z" fill="#98be0d"/>
+  <path d="M23 101h82" stroke="#38bdf8" stroke-width="5" stroke-linecap="round"/>
+</svg>
