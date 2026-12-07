@@ -86,3 +86,7 @@
 .contact-action-card .contact-small{font-size:10px!important;color:#9db5c8!important;margin-top:8px!important}
 @media(max-width:850px){.editorial-grid,.contact-page-grid{gap:38px}.value-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.industry-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:680px){.editorial-grid,.contact-page-grid,.service-grid,.value-grid,.industry-grid{grid-template-columns:1fr}.editorial-grid,.contact-page-grid{gap:25px}.value-grid article,.industry-grid article,.service-grid article{min-height:0}.contact-action-card{padding:26px}}
+
+/* Multi-destination links in the group service directory */
+.service-links{display:flex;flex-wrap:wrap;align-items:flex-start;gap:10px 16px;margin-top:auto;padding-top:20px}
+.service-grid .service-links a{display:inline-flex;align-items:center;margin-top:0;padding-top:0;line-height:1.45}
