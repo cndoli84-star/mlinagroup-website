@@ -106,21 +106,33 @@
         // The business notification is now accepted. A failure in the separate
         // customer confirmation must not turn the original enquiry into a failure.
         let confirmationSent = false;
-        let confirmationError = null;
 
         try {
-          const replyResponse = await window.emailjs.sendForm(
+          const replyParams = {
+            name: form.elements.name.value.trim(),
+            email: form.elements.email.value.trim(),
+            company: form.elements.company.value.trim(),
+            phone: form.elements.phone.value.trim(),
+            project_type: form.elements.project_type.value,
+            project_size: form.elements.project_size.value,
+            service: form.elements.service.value,
+            project_location: form.elements.project_location.value.trim(),
+            budget: form.elements.budget.value,
+            timeline: form.elements.timeline.value,
+            message: form.elements.message.value.trim(),
+            business_name: config.name,
+            title: "New project enquiry - " + config.name,
+            source_website: "MLINA GROUP Website"
+          };
+
+          const replyResponse = await window.emailjs.send(
             config.serviceId,
             config.autoReplyTemplate,
-            form,
+            replyParams,
             { publicKey: config.publicKey }
           );
           confirmationSent = !!replyResponse && replyResponse.status === 200;
-          if (!confirmationSent) {
-            confirmationError = new Error("Customer confirmation was not accepted by EmailJS.");
-          }
         } catch (error) {
-          confirmationError = error;
           console.error("Customer confirmation failed for " + config.name + ":", {
             status: error.status || "Unavailable",
             text: error.text || "No additional error details",
