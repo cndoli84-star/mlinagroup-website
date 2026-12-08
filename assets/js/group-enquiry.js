@@ -1,13 +1,23 @@
-/* MLINA GROUP enquiry form: routes each submission to the selected operating business. */
+/* MLINA GROUP enquiry form: each operating company uses its own EmailJS account. */
 (() => {
   "use strict";
 
-  const CONFIG = {
-    publicKey: "F-ZxZ2fcCY3y-HoG3",
-    serviceId: "service_brfkkne",
-    templates: {
-      mlina: "template_rlfwfqo",
-      internetworking: "template_5h3nvaj"
+  const BUSINESS_CONFIG = {
+    mlina: {
+      name: "MLINA Networking Technologies Ltd",
+      serviceId: "service_brfkkne",
+      publicKey: "F-ZxZ2fcCY3y-HoG3",
+      enquiryTemplate: "template_rlfwfqo",
+      autoReplyTemplate: "template_01td4w5",
+      fallbackEmail: "info@internetworkingsolutions.cc"
+    },
+    internetworking: {
+      name: "Internetworking Solutions Ltd",
+      serviceId: "service_3gwhh2g",
+      publicKey: "GnmCBmRqTNAZnYtY1",
+      enquiryTemplate: "template_5h3nvaj",
+      autoReplyTemplate: "template_88rjpqj",
+      fallbackEmail: "info@internetworkingsolutions.cc"
     }
   };
 
@@ -25,16 +35,19 @@
       status.className = "group-form-status " + type;
     };
 
+    const setBusinessName = (name) => {
+      let field = form.elements.business_name;
+      if (!field) {
+        field = document.createElement("input");
+        field.type = "hidden";
+        field.name = "business_name";
+        form.appendChild(field);
+      }
+      field.value = name;
+    };
+
     if (!window.emailjs || typeof window.emailjs.sendForm !== "function") {
       showStatus("The enquiry service is temporarily unavailable. Please email info@internetworkingsolutions.cc or call +254 724 367535.", "error");
-      return;
-    }
-
-    try {
-      window.emailjs.init({ publicKey: CONFIG.publicKey });
-    } catch (error) {
-      console.error("MLINA GROUP EmailJS initialisation failed:", error);
-      showStatus("The enquiry service could not be started. Please contact our team directly.", "error");
       return;
     }
 
@@ -60,8 +73,8 @@
       }
 
       const business = form.elements.business.value;
-      const templateId = CONFIG.templates[business];
-      if (!templateId) {
+      const config = BUSINESS_CONFIG[business];
+      if (!config) {
         showStatus("Please select the operating business you want to contact.", "error");
         form.elements.business.focus();
         return;
@@ -72,15 +85,55 @@
         submit.disabled = true;
         submit.textContent = "Submitting enquiry...";
       }
-      showStatus("Sending your enquiry securely. Please wait...", "loading");
+
+      setBusinessName(config.name);
+      showStatus("Sending your enquiry to " + config.name + ". Please wait...", "loading");
 
       try {
-        const response = await window.emailjs.sendForm(CONFIG.serviceId, templateId, form);
-        if (!response || response.status !== 200) {
-          throw new Error("Unexpected email service response: " + (response ? response.status : "no response"));
+        // Each account is authenticated independently. Never initialise one shared
+        // public key because that would send the other company's template incorrectly.
+        const enquiryResponse = await window.emailjs.sendForm(
+          config.serviceId,
+          config.enquiryTemplate,
+          form,
+          { publicKey: config.publicKey }
+        );
+
+        if (!enquiryResponse || enquiryResponse.status !== 200) {
+          throw new Error("Enquiry notification was not accepted by EmailJS.");
         }
 
-        showStatus("Thank you. Your enquiry has been submitted to the selected business. The team will follow up using the contact details you provided.", "success");
+        // The business notification is now accepted. A failure in the separate
+        // customer confirmation must not turn the original enquiry into a failure.
+        let confirmationSent = false;
+        let confirmationError = null;
+
+        try {
+          const replyResponse = await window.emailjs.sendForm(
+            config.serviceId,
+            config.autoReplyTemplate,
+            form,
+            { publicKey: config.publicKey }
+          );
+          confirmationSent = !!replyResponse && replyResponse.status === 200;
+          if (!confirmationSent) {
+            confirmationError = new Error("Customer confirmation was not accepted by EmailJS.");
+          }
+        } catch (error) {
+          confirmationError = error;
+          console.error("Customer confirmation failed for " + config.name + ":", {
+            status: error.status || "Unavailable",
+            text: error.text || "No additional error details",
+            message: error.message || "Unknown error"
+          });
+        }
+
+        if (confirmationSent) {
+          showStatus("Thank you. Your enquiry has been sent to " + config.name + ", and a confirmation email has been sent to your email address.", "success");
+        } else {
+          showStatus("Your enquiry has been received by " + config.name + ". However, we could not send the automatic confirmation email. The team can still follow up using your contact details.", "success");
+        }
+
         form.reset();
       } catch (error) {
         console.error("MLINA GROUP enquiry submission failed:", {
