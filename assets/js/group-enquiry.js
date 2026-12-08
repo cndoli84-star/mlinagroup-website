@@ -46,7 +46,7 @@
       field.value = name;
     };
 
-    if (!window.emailjs || typeof window.emailjs.sendForm !== "function") {
+    if (!window.emailjs || typeof window.emailjs.sendForm !== "function" || typeof window.emailjs.send !== "function" || typeof window.emailjs.init !== "function") {
       showStatus("The enquiry service is temporarily unavailable. Please email info@internetworkingsolutions.cc or call +254 724 367535.", "error");
       return;
     }
@@ -87,16 +87,17 @@
       }
 
       setBusinessName(config.name);
+      const titleField = form.querySelector('[name="title"]');
+      if (titleField) titleField.value = "New project enquiry - " + config.name;
       showStatus("Sending your enquiry to " + config.name + ". Please wait...", "loading");
 
       try {
-        // Each account is authenticated independently. Never initialise one shared
-        // public key because that would send the other company's template incorrectly.
+        // Initialise only the selected company's EmailJS account for this submission.
+        window.emailjs.init({ publicKey: config.publicKey });
         const enquiryResponse = await window.emailjs.sendForm(
           config.serviceId,
           config.enquiryTemplate,
-          form,
-          { publicKey: config.publicKey }
+          form
         );
 
         if (!enquiryResponse || enquiryResponse.status !== 200) {
@@ -122,14 +123,18 @@
             message: form.elements.message.value.trim(),
             business_name: config.name,
             title: "New project enquiry - " + config.name,
-            source_website: "MLINA GROUP Website"
+            source_website: "MLINA GROUP Website",
+            title: "New project enquiry - " + config.name,
+            user_email: form.querySelector('[name="email"]').value.trim(),
+            to_email: form.querySelector('[name="email"]').value.trim()
           };
 
+          // Reinitialise the same company's account before sending its customer reply.
+          window.emailjs.init({ publicKey: config.publicKey });
           const replyResponse = await window.emailjs.send(
             config.serviceId,
             config.autoReplyTemplate,
-            replyParams,
-            { publicKey: config.publicKey }
+            replyParams
           );
           confirmationSent = !!replyResponse && replyResponse.status === 200;
         } catch (error) {
