@@ -128,7 +128,6 @@
             business_name: config.name,
             title: "New project enquiry - " + config.name,
             source_website: "MLINA GROUP Website",
-            title: "New project enquiry - " + config.name,
             user_email: form.querySelector('[name="email"]').value.trim(),
             to_email: form.querySelector('[name="email"]').value.trim()
           };
