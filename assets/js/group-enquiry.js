@@ -29,6 +29,12 @@
     const status = document.getElementById("group-form-status");
     let sending = false;
 
+    const field = (name) => form.querySelector('[name="' + name + '"]');
+    const value = (name) => {
+      const element = field(name);
+      return element ? String(element.value || "").trim() : "";
+    };
+
     const showStatus = (message, type) => {
       if (!status) return;
       status.textContent = message;
@@ -72,7 +78,7 @@
         return;
       }
 
-      const business = form.elements.business.value;
+      const business = value("business");
       const config = BUSINESS_CONFIG[business];
       if (!config) {
         showStatus("Please select the operating business you want to contact.", "error");
@@ -114,22 +120,22 @@
           await new Promise((resolve) => window.setTimeout(resolve, 1100));
 
           const replyParams = {
-            name: form.elements.name.value.trim(),
-            email: form.elements.email.value.trim(),
-            company: form.elements.company.value.trim(),
-            phone: form.elements.phone.value.trim(),
-            project_type: form.elements.project_type.value,
-            project_size: form.elements.project_size.value,
-            service: form.elements.service.value,
-            project_location: form.elements.project_location.value.trim(),
-            budget: form.elements.budget.value,
-            timeline: form.elements.timeline.value,
-            message: form.elements.message.value.trim(),
+            name: value("name"),
+            email: value("email"),
+            company: value("company"),
+            phone: value("phone"),
+            project_type: value("project_type"),
+            project_size: value("project_size"),
+            service: value("service"),
+            project_location: value("project_location"),
+            budget: value("budget"),
+            timeline: value("timeline"),
+            message: value("message"),
             business_name: config.name,
             title: "New project enquiry - " + config.name,
             source_website: "MLINA GROUP Website",
-            user_email: form.querySelector('[name="email"]').value.trim(),
-            to_email: form.querySelector('[name="email"]').value.trim()
+            user_email: value("email"),
+            to_email: value("email")
           };
 
           // Reinitialise the same company's account before sending its customer reply.
