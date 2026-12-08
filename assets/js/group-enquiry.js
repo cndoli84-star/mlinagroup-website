@@ -109,6 +109,10 @@
         let confirmationSent = false;
 
         try {
+          // EmailJS documents a one-request-per-second limit. Pause between the
+          // admin notification and customer auto-reply to avoid throttling.
+          await new Promise((resolve) => window.setTimeout(resolve, 1100));
+
           const replyParams = {
             name: form.elements.name.value.trim(),
             email: form.elements.email.value.trim(),
