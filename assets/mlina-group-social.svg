@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
+<title id="title">MLINA GROUP — Connecting Possibilities</title>
+<desc id="desc">MLINA GROUP brings together technology, connectivity and digital solutions.</desc>
+<defs>
+ <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#041d3b"/><stop offset=".58" stop-color="#073b70"/><stop offset="1" stop-color="#05284f"/></linearGradient>
+ <radialGradient id="glow"><stop stop-color="#087bb8" stop-opacity=".45"/><stop offset="1" stop-color="#073b70" stop-opacity="0"/></radialGradient>
+ <linearGradient id="line"><stop stop-color="#38bdf8"/><stop offset=".55" stop-color="#98be0d"/><stop offset="1" stop-color="#38bdf8"/></linearGradient>
+ <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.4" fill="#38bdf8" opacity=".35"/></pattern>
+ <filter id="soft"><feGaussianBlur stdDeviation="12"/></filter>
+</defs>
+<rect width="1200" height="630" fill="url(#bg)"/>
+<circle cx="1000" cy="300" r="420" fill="url(#glow)"/>
+<rect x="560" y="40" width="640" height="500" fill="url(#dots)" opacity=".55"/>
+<g fill="none" stroke="#38bdf8" opacity=".22">
+ <ellipse cx="940" cy="300" rx="350" ry="170" transform="rotate(-23 940 300)"/>
+ <ellipse cx="940" cy="300" rx="300" ry="120" transform="rotate(22 940 300)"/>
+ <path d="M600 390Q830 70 1180 160M650 465Q920 200 1200 250M720 120Q950 470 1190 510"/>
+</g>
+<g fill="#38bdf8">
+ <circle cx="735" cy="200" r="5"/><circle cx="880" cy="115" r="4"/><circle cx="1050" cy="175" r="6"/><circle cx="1120" cy="350" r="5"/><circle cx="820" cy="430" r="4"/>
+</g>
+<g opacity=".8" filter="url(#soft)" fill="none" stroke-width="10"><path d="M550 575Q850 600 1200 390" stroke="#38bdf8"/><path d="M640 620Q940 580 1200 455" stroke="#98be0d"/></g>
+<g fill="none" stroke-width="3"><path d="M520 580Q830 600 1200 390" stroke="#38bdf8"/><path d="M590 620Q930 590 1200 445" stroke="#98be0d"/><path d="M670 630Q960 600 1200 500" stroke="#38bdf8"/></g>
+<g transform="translate(92 126)">
+ <rect width="124" height="124" rx="22" fill="#073b70" stroke="#38bdf8" stroke-opacity=".65" stroke-width="2"/>
+ <path d="M23 94V34h16l25 31 25-31h16v60H87V59L64 87 41 59v35z" fill="#98be0d"/>
+ <path d="M23 101h82" stroke="#38bdf8" stroke-width="5" stroke-linecap="round"/>
+</g>
+<text x="92" y="330" fill="#fff" font-family="Arial,Helvetica,sans-serif" font-size="74" font-weight="800" letter-spacing="1">MLINA <tspan fill="#98be0d">GROUP</tspan></text>
+<rect x="95" y="358" width="92" height="6" rx="3" fill="#38bdf8"/>
+<text x="94" y="416" fill="#e8f5ff" font-family="Arial,Helvetica,sans-serif" font-size="27" font-weight="600" letter-spacing="3">CONNECTING POSSIBILITIES</text>
+<text x="94" y="475" fill="#c4d9ed" font-family="Arial,Helvetica,sans-serif" font-size="23">Technology  •  Connectivity  •  Digital solutions</text>
+<text x="94" y="555" fill="#98be0d" font-family="Arial,Helvetica,sans-serif" font-size="17" font-weight="700" letter-spacing="2">CONNECTING. SECURING. EMPOWERING.</text>
+</svg>
