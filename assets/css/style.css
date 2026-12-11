@@ -133,3 +133,45 @@
 .group-enquiry-form .btn{min-width:190px;justify-content:center}
 .group-form-note{max-width:560px}
 @media(max-width:680px){.contact-hero-actions{gap:9px}.contact-hero-actions .btn{flex:1;justify-content:center;padding-inline:12px}.contact-trust{padding:20px 17px}.contact-methods strong{overflow-wrap:anywhere}}
+
+
+/* MLINA GROUP homepage hero — supplied global-network artwork */
+.hero{
+  background-color:#052b50;
+  background-image:
+    linear-gradient(90deg,rgba(3,25,53,.28) 0%,rgba(4,39,78,.18) 52%,rgba(4,43,82,.12) 100%),
+    url('../mlina-group-hero.webp');
+  background-size:cover;
+  background-position:center center;
+  background-repeat:no-repeat;
+}
+.hero-grid{opacity:.045}
+.hero-inner{
+  grid-template-columns:minmax(0,1fr);
+  min-height:555px;
+}
+.hero-copy{
+  position:relative;
+  z-index:2;
+  max-width:700px;
+}
+.hero-visual{display:none}
+.hero h1,.hero-lead,.hero-proof,.hero .eyebrow{
+  text-shadow:0 2px 18px rgba(0,15,35,.3);
+}
+.hero-lead{max-width:650px}
+.hero-bottom{background:linear-gradient(90deg,rgba(3,25,53,.2),rgba(3,25,53,.04))}
+@media(max-width:680px){
+  .hero{
+    background-position:61% center;
+    background-image:
+      linear-gradient(90deg,rgba(3,25,53,.58) 0%,rgba(4,39,78,.4) 100%),
+      url('../mlina-group-hero.webp');
+  }
+  .hero-inner{min-height:0;padding-top:68px;padding-bottom:42px}
+  .hero-copy{max-width:100%}
+  .hero-proof{margin-top:30px;flex-wrap:wrap}
+}
+@media(prefers-reduced-motion:reduce){
+  .hero{background-attachment:scroll}
+}
