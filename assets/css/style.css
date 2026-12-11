@@ -482,3 +482,34 @@
 .service-grid .service-links a.service-company-link{display:inline-flex;align-items:center;padding:7px 10px;border:1px solid rgba(181,216,44,.8);border-radius:2px;background:rgba(5,28,48,.42);color:#d8f27a;text-decoration:none;font-size:10px;letter-spacing:.01em}
 .service-grid .service-links a.service-company-link:hover{background:#98be0d;color:#062e53;text-decoration:none}
 @media(max-width:680px){.service-grid article{min-height:0}.service-grid article .service-links{padding-top:14px}}
+
+
+/* Industries page: operating-company cards built for clear service selection and enquiries */
+.industry-company-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;align-items:stretch}
+.industry-company-card{display:flex;flex-direction:column;min-width:0;padding:30px;background:#f7f9fa;border:1px solid #e1e9ee;border-top:4px solid var(--green);box-shadow:0 12px 30px rgba(7,42,70,.06)}
+.industry-company-internetworking{border-top-color:var(--blue)}
+.industry-company-topline{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.industry-company-topline .detail-index{font-size:9px;letter-spacing:.11em}
+.company-specialty-tag{display:inline-flex;padding:5px 9px;border-radius:2px;background:#eaf2d1;color:#526b08;font-size:8px;font-weight:850;letter-spacing:.12em}
+.industry-company-internetworking .company-specialty-tag{background:#e2f4fc;color:#07577e}
+.industry-company-logo{display:flex;align-items:center;justify-content:flex-start;min-height:76px;margin:19px 0 14px}
+.industry-company-logo img{display:block;width:auto;max-width:min(220px,100%);height:62px;object-fit:contain;object-position:left center}
+.industry-company-card h3{font-size:clamp(21px,2.2vw,26px);line-height:1.2;letter-spacing:-.035em;color:var(--navy);margin:0 0 12px}
+.industry-company-lead{font-size:13px;line-height:1.75;color:#52677a;margin:0 0 18px}
+.industry-company-card h4{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--navy);margin:0 0 8px}
+.industry-company-card ul{list-style:none;padding:0;margin:0 0 20px;display:grid;gap:9px}
+.industry-company-card li{position:relative;padding-left:15px;font-size:12px;line-height:1.65;color:#52677a}
+.industry-company-card li::before{content:"";position:absolute;left:0;top:.72em;width:5px;height:5px;border-radius:50%;background:var(--green)}
+.industry-company-internetworking li::before{background:#1596c9}
+.industry-company-card li strong{color:#243d53}
+.industry-company-fit{padding:13px 15px;background:#fff;border-left:3px solid var(--green);font-size:11px;line-height:1.7;color:#52677a;margin-top:auto}
+.industry-company-internetworking .industry-company-fit{border-left-color:var(--blue)}
+.industry-company-fit strong{color:var(--navy)}
+.industry-company-actions{display:flex;flex-direction:column;align-items:flex-start;gap:12px;margin-top:20px}
+.industry-company-actions .btn{min-height:44px;padding:11px 15px;font-size:11px;gap:10px}
+.industry-company-secondary{font-size:11px;font-weight:800;color:var(--navy);text-decoration:underline;text-decoration-color:var(--green);text-underline-offset:4px}
+.industry-company-secondary:hover{color:#78970b}
+.industry-company-note{font-size:12px;line-height:1.7;color:var(--muted);margin:22px 0 0}
+.industry-company-note a{font-weight:800;color:var(--navy);text-decoration:underline;text-decoration-color:var(--green);text-underline-offset:3px}
+@media(max-width:850px){.industry-company-grid{grid-template-columns:1fr}.industry-company-card{padding:26px}}
+@media(prefers-reduced-motion:reduce){.industry-company-card{transition:none}}
