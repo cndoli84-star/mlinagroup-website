@@ -269,3 +269,86 @@
 .about-kenya-inner>div:last-child{border-left:2px solid var(--green);padding-left:25px}
 .about-kenya-inner>div:last-child p:last-child{margin-top:20px}
 @media(max-width:760px){.about-operating-model-grid,.about-kenya-inner{grid-template-columns:1fr;gap:25px}.about-kenya-inner>div:last-child{padding-left:18px}}
+
+
+/* Industries page: image-led sector cards with high-contrast readable copy */
+.industry-grid article{
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  display:flex;
+  flex-direction:column;
+  justify-content:flex-end;
+  min-height:300px;
+  padding:27px;
+  border:1px solid rgba(255,255,255,.18);
+  border-radius:3px;
+  color:#fff;
+  background-color:#073b70;
+  background-size:cover;
+  background-position:center;
+  box-shadow:0 12px 28px rgba(5,35,61,.12);
+  transition:transform .25s ease,box-shadow .25s ease;
+}
+.industry-grid article::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:-1;
+  background:linear-gradient(180deg,rgba(3,20,39,.28) 0%,rgba(3,20,39,.68) 43%,rgba(3,20,39,.94) 100%);
+  transition:background .25s ease;
+}
+.industry-grid article:hover{
+  transform:translateY(-4px);
+  box-shadow:0 18px 38px rgba(5,35,61,.22);
+}
+.industry-grid article:hover::before{
+  background:linear-gradient(180deg,rgba(3,20,39,.38) 0%,rgba(3,20,39,.76) 48%,rgba(3,20,39,.96) 100%);
+}
+.industry-grid article:nth-child(1){background-image:url('https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1000&q=80')}
+.industry-grid article:nth-child(2){background-image:url('https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=1000&q=80')}
+.industry-grid article:nth-child(3){background-image:url('https://images.unsplash.com/photo-1555529669-e69e7aa0ba9a?auto=format&fit=crop&w=1000&q=80')}
+.industry-grid article:nth-child(4){background-image:url('https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1000&q=80')}
+.industry-grid article:nth-child(5){background-image:url('https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=1000&q=80')}
+.industry-grid article:nth-child(6){background-image:url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1000&q=80')}
+.industry-grid article>b{
+  position:relative;
+  z-index:1;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:36px;
+  height:36px;
+  margin-bottom:auto;
+  border:1px solid rgba(255,255,255,.58);
+  border-radius:50%;
+  color:#fff;
+  background:rgba(3,28,53,.55);
+  font-size:10px;
+}
+.industry-grid article h2{
+  position:relative;
+  z-index:1;
+  color:#fff;
+  font-size:21px;
+  line-height:1.25;
+  margin:24px 0 10px;
+  text-shadow:0 2px 12px rgba(0,0,0,.45);
+}
+.industry-grid article p{
+  position:relative;
+  z-index:1;
+  color:#f3f7fb;
+  font-size:13px;
+  line-height:1.7;
+  margin:0;
+  max-width:46ch;
+  text-shadow:0 1px 8px rgba(0,0,0,.55);
+}
+@media(max-width:680px){
+  .industry-grid article{min-height:280px;padding:23px}
+  .industry-grid article h2{font-size:20px}
+}
+@media(prefers-reduced-motion:reduce){
+  .industry-grid article{transition:none}
+}
