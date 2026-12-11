@@ -443,3 +443,6 @@
 @media(prefers-reduced-motion:reduce){
   .service-grid article{transition:none}
 }
+
+/* Compact, shared SEO footer */
+.footer-directory{display:grid;grid-template-columns:1fr 1.35fr 1.25fr 1.2fr;gap:28px;padding-top:27px;padding-bottom:29px;border-bottom:1px solid #ffffff20}.footer-column{display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-width:0}.footer-column h2{font-size:9px;line-height:1.4;letter-spacing:.13em;color:#98be0d;margin:0 0 8px;font-weight:850}.footer-column a,.footer-column p{font-size:11px;line-height:1.55;color:#c3d3df;margin:0}.footer-column a:hover{color:#98be0d}.footer-column small{font-size:10px;line-height:1.5;color:#8198aa;margin-top:5px}.footer-contact a:first-of-type{overflow-wrap:anywhere}.footer-directory+.footer-bottom{border:0}@media(max-width:900px){.footer-directory{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:34px;row-gap:24px}}@media(max-width:480px){.footer-directory{grid-template-columns:1fr 1fr;gap:22px 16px;padding-top:23px;padding-bottom:24px}.footer-column h2{font-size:8px}.footer-column a,.footer-column p{font-size:10px}.footer-column small{font-size:9px}.footer-main{gap:12px}.footer-main>p{font-size:11px}}
