@@ -223,3 +223,30 @@
 .focus-related-links a{font-size:10px;font-weight:800;color:#d9e9f4;text-decoration:underline;text-decoration-color:var(--green);text-underline-offset:4px}
 .focus-related-links a:hover{color:var(--green)}
 @media(max-width:680px){.focus-related-links{display:grid;gap:13px}.focus-detail-link{font-size:11px}}
+
+
+/* Our Businesses page: clearer company differentiation and enquiry routing */
+.business-detail-card{min-height:610px}
+.business-specialty-heading{font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:var(--navy);margin:2px 0 8px}
+.business-detail-card ul{line-height:1.8}
+.business-fit{background:#fff;border-left:3px solid var(--green);padding:12px 14px!important;margin:0 0 22px!important;font-size:12px!important;line-height:1.65}
+.business-fit strong{color:var(--navy)}
+.business-card-actions{display:flex;flex-direction:column;align-items:flex-start;gap:12px;margin-top:auto}
+.business-card-actions .card-link{margin-top:0}
+.business-secondary-link{font-size:11px;font-weight:750;color:#52677a;text-decoration:underline;text-decoration-color:var(--green);text-underline-offset:4px}
+.business-secondary-link:hover{color:var(--navy)}
+.business-routing{background:#f5f8fa}
+.business-routing-inner{display:grid;grid-template-columns:.85fr 1.15fr;gap:65px;align-items:start}
+.business-routing h2{font-size:clamp(32px,3.7vw,45px);line-height:1.13;letter-spacing:-.04em;color:var(--navy);margin:0}
+.business-routing h2 span{color:#8aa91b}
+.business-routing-copy{border-left:2px solid var(--green);padding-left:25px}
+.business-routing-copy p{font-size:13px;line-height:1.8;color:var(--muted);margin:0 0 15px}
+.business-routing-copy p:last-child{margin-bottom:0}
+.business-routing-copy a{font-weight:800;color:var(--navy);text-decoration:underline;text-decoration-color:var(--green);text-underline-offset:3px}
+.business-routing-copy a:hover{color:#78970b}
+@media(max-width:680px){
+ .business-detail-card{min-height:0}
+ .business-card-actions{gap:13px}
+ .business-routing-inner{grid-template-columns:1fr;gap:24px}
+ .business-routing-copy{padding-left:18px}
+}
