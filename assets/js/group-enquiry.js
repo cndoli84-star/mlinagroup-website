@@ -35,6 +35,12 @@
       return element ? String(element.value || "").trim() : "";
     };
 
+    // Allow capability cards to preselect the relevant operating company.
+    const requestedBusiness = new URLSearchParams(window.location.search).get("business");
+    if ((requestedBusiness === "mlina" || requestedBusiness === "internetworking") && field("business")) {
+      field("business").value = requestedBusiness;
+    }
+
     const showStatus = (message, type) => {
       if (!status) return;
       status.textContent = message;
