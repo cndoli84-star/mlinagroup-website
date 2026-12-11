@@ -133,3 +133,27 @@
 .group-enquiry-form .btn{min-width:190px;justify-content:center}
 .group-form-note{max-width:560px}
 @media(max-width:680px){.contact-hero-actions{gap:9px}.contact-hero-actions .btn{flex:1;justify-content:center;padding-inline:12px}.contact-trust{padding:20px 17px}.contact-methods strong{overflow-wrap:anywhere}}
+
+
+/* Homepage hero: supplied MLINA global-network artwork */
+.hero{
+  background-image:
+    linear-gradient(90deg,rgba(3,25,53,.94) 0%,rgba(4,39,78,.86) 43%,rgba(4,43,82,.48) 100%),
+    url('../images/mlina-group-hero.webp');
+  background-size:cover;
+  background-position:center 52%;
+  background-repeat:no-repeat;
+}
+.hero-grid{opacity:.07}
+.hero-inner{grid-template-columns:minmax(0,760px);min-height:555px}
+.hero-copy{max-width:760px;position:relative;z-index:2}
+.hero-visual{display:none}
+.hero h1,.hero-lead,.hero-proof,.hero .eyebrow{ text-shadow:0 2px 18px rgba(0,15,35,.28) }
+.hero-bottom{background:linear-gradient(90deg,rgba(3,25,53,.34),rgba(3,25,53,.08))}
+@media(max-width:680px){
+ .hero{background-position:58% center;background-image:linear-gradient(90deg,rgba(3,25,53,.91),rgba(4,39,78,.69)),url('../images/mlina-group-hero.webp')}
+ .hero-inner{min-height:0;padding-top:68px;padding-bottom:42px}
+ .hero-copy{max-width:100%}
+ .hero-proof{margin-top:30px;flex-wrap:wrap}
+}
+@media(prefers-reduced-motion:reduce){.hero{background-attachment:scroll}}
