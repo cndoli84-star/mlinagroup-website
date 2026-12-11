@@ -1,0 +1,33 @@
+name: Validate XML sitemap
+
+on:
+  pull_request:
+    paths:
+      - "sitemap.xml"
+      - "*.html"
+      - "scripts/validate_sitemap.py"
+      - ".github/workflows/validate-sitemap.yml"
+  push:
+    branches:
+      - main
+    paths:
+      - "sitemap.xml"
+      - "*.html"
+      - "scripts/validate_sitemap.py"
+      - ".github/workflows/validate-sitemap.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+      - name: Validate sitemap XML and canonical URLs
+        run: python scripts/validate_sitemap.py
