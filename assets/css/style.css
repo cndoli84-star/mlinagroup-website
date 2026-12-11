@@ -474,3 +474,11 @@
  .footer-directory+.footer-bottom{display:flex;flex-wrap:wrap;gap:5px 12px;font-size:9px}
 }
 @media(prefers-reduced-motion:reduce){.footer-column a{transition:none}}
+
+/* Service-card conversion copy and clear operating-company destinations */
+.service-grid article{min-height:0}
+.service-grid article>p+p{margin-top:9px}
+.service-grid .service-links{gap:9px 15px;padding-top:16px}
+.service-grid .service-links a.service-company-link{display:inline-flex;align-items:center;padding:7px 10px;border:1px solid rgba(181,216,44,.8);border-radius:2px;background:rgba(5,28,48,.42);color:#d8f27a;text-decoration:none;font-size:10px;letter-spacing:.01em}
+.service-grid .service-links a.service-company-link:hover{background:#98be0d;color:#062e53;text-decoration:none}
+@media(max-width:680px){.service-grid article{min-height:0}.service-grid article .service-links{padding-top:14px}}
