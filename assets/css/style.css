@@ -14,16 +14,20 @@
 
 
 /* Brand directory page */
+/* Interior-page hero: match the homepage's large, image-led opening section. */
 .page-hero{
   background-color:#052b50;
   background-image:
-    linear-gradient(90deg,rgba(3,25,53,.91) 0%,rgba(4,39,78,.82) 52%,rgba(4,43,82,.68) 100%),
+    linear-gradient(90deg,rgba(3,25,53,.88) 0%,rgba(4,39,78,.72) 52%,rgba(4,43,82,.42) 100%),
     url('../mlina-group-hero.webp');
   background-size:cover;
   background-position:center 52%;
   background-repeat:no-repeat;
   color:#fff;
-  padding:105px 0 95px;
+  min-height:510px;
+  padding:110px 0 105px;
+  display:flex;
+  align-items:center;
   position:relative;
   overflow:hidden;
 }
@@ -61,7 +65,7 @@
 .directory-phone{font-size:13px;font-weight:750;color:#d7e6f0;margin-top:5px}
 .group-directory-link{display:flex;justify-content:center;margin-top:30px}
 .contact-whatsapp{color:#6e890b!important;font-weight:800!important}
-@media(max-width:680px){.page-hero{padding:76px 0 68px;background-position:59% center;background-image:linear-gradient(90deg,rgba(3,25,53,.91) 0%,rgba(4,39,78,.77) 100%),url('../mlina-group-hero.webp')}.business-detail-grid,.platform-grid,.directory-cta-inner{grid-template-columns:1fr}.business-detail-card{min-height:0;padding:25px}.directory-cta{padding:62px 0}.directory-cta-inner{gap:28px}.group-directory-link{justify-content:flex-start}}
+@media(max-width:680px){.page-hero{min-height:390px;padding:82px 0 76px;background-position:61% center;background-image:linear-gradient(90deg,rgba(3,25,53,.86) 0%,rgba(4,39,78,.68) 100%),url('../mlina-group-hero.webp')}.page-hero h1{font-size:clamp(38px,10vw,54px)}.page-hero-inner>p:not(.eyebrow){font-size:15px}.business-detail-grid,.platform-grid,.directory-cta-inner{grid-template-columns:1fr}.business-detail-card{min-height:0;padding:25px}.directory-cta{padding:62px 0}.directory-cta-inner{gap:28px}.group-directory-link{justify-content:flex-start}}
 
 
 /* Dedicated corporate SEO pages */
