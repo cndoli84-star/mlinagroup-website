@@ -250,3 +250,22 @@
  .business-routing-inner{grid-template-columns:1fr;gap:24px}
  .business-routing-copy{padding-left:18px}
 }
+
+
+/* About page: group structure, Kenyan operating focus and distinct company roles */
+.about-operating-model{background:#f5f8fa}
+.about-operating-model-grid{display:grid;grid-template-columns:.82fr 1.18fr;gap:58px;align-items:start}
+.about-operating-model h2,.about-kenya-inner h2{font-size:clamp(30px,3.5vw,43px);line-height:1.15;letter-spacing:-.035em;color:var(--navy);margin:0}
+.about-operating-model h2 span,.about-kenya-inner h2 span{color:#829d12}
+.about-model-intro{font-size:13px;line-height:1.75;color:var(--muted);margin:18px 0 0}
+.about-model-companies{display:grid;gap:0;border-top:1px solid #dce5eb}
+.about-model-companies article{padding:23px 0;border-bottom:1px solid #dce5eb}
+.about-model-number{font-size:10px;font-weight:850;letter-spacing:.11em;color:#829d12}
+.about-model-companies h3{font-size:19px;color:var(--navy);margin:9px 0}
+.about-model-companies p,.about-kenya-inner>div:last-child p{font-size:13px;line-height:1.8;color:var(--muted);margin:0 0 13px}
+.about-model-companies a,.about-kenya-inner a{font-size:12px;font-weight:800;color:var(--navy);text-decoration:underline;text-decoration-color:var(--green);text-underline-offset:4px}
+.about-model-companies a:hover,.about-kenya-inner a:hover{color:#78970b}
+.about-kenya-inner{display:grid;grid-template-columns:.82fr 1.18fr;gap:58px;align-items:start}
+.about-kenya-inner>div:last-child{border-left:2px solid var(--green);padding-left:25px}
+.about-kenya-inner>div:last-child p:last-child{margin-top:20px}
+@media(max-width:760px){.about-operating-model-grid,.about-kenya-inner{grid-template-columns:1fr;gap:25px}.about-kenya-inner>div:last-child{padding-left:18px}}
